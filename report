@@ -1,0 +1,31 @@
+# Project Report - WiDS Phase 2
+
+## 1. Objective
+Build an end-to-end regression system that includes preprocessing, feature engineering,
+model training, hyperparameter tuning, ensemble, evaluation and a CLI for inference.
+
+## 2. Data preprocessing
+- Load CSV, strip column names, drop fully-null columns.
+- Extract date/time features when available (year, month, day, dayofweek).
+- Drop rows missing required fields.
+
+## 3. Feature pipeline
+- Numeric: median impute + StandardScaler
+- Categorical: RareLabelEncoder + most_frequent impute + OneHotEncoder
+
+## 4. Models trained
+- XGBoost, LightGBM, CatBoost, Ridge (baseline)
+- Optuna used for XGBoost hyperparameter search (example)
+
+## 5. Ensemble
+- Train individual models
+- Compute CV RMSE per model
+- Weights = normalized (1 / RMSE)
+- Weighted average predictions
+
+## 6. Evaluation
+- CV RMSE reported during training
+- Holdout RMSE reported by evaluate.py
+
+## 7. How to reproduce
+Follow the Quick start in README.md. Replace TARGET_COL with your target column name.
